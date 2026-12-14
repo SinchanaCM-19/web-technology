@@ -1,49 +1,30 @@
-
 $(function () {
-
-    // Time-based greeting
-    var h = new Date().getHours();
-
-    var g = h < 12
-        ? "Good morning"
-        : h < 17
-        ? "Good afternoon"
-        : "Good evening";
-
-    $("#greeting").text(g + "! Thanks for visiting.");
+// Live character counter (jQuery)
+ 
+$("#notes").on("input", function () { $("#count").text(this.value.length + "/200");
+}).trigger("input");
 
 
-    // Animate skill bars
-    $(".bar i").each(function () {
-        $(this).animate({
-            width: $(this).data("w") + "%"
-        }, 900);
-    });
+// Digits only in phone field
+$("#phone").on("input", function () { this.value = this.value.replace(/\D/g, ""); });
 
 
-    // Show and hide project details
-    $("#projHead").on("click", function () {
-        $("#projBody").slideToggle(250);
-    });
+// Client-side validation before submit function setErr(id, msg) {
+$('[data-for="' + id + '"]').text(msg);
+$("#" + id).toggleClass("invalid", !!msg); return !msg;
+}
+$("#appForm").on("submit", function (e) { var ok = true;
+ok = setErr("name",  $.trim($("#name").val()) ? "" : "Enter your full name.") && ok;
+ok = setErr("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").val()) ? "" : "Enter a valid email address.") && ok;
+ok = setErr("phone", /^\d{10}$/.test($("#phone").val()) ? "" : "Phone number must be 10 digits.") && ok;
+ok = setErr("course", $("#course").val() ? "" : "Select a course.") && ok;
+if (!ok) { e.preventDefault(); $(".invalid").first().focus(); }
+});
 
 
-    // Show and hide contact details
-    $("#showContact").on("click", function () {
-
-        $("#contact").stop(true, true).fadeToggle(200);
-
-        if ($("#contact").is(":visible")) {
-            $(this).text("Hide Contact");
-        } else {
-            $(this).text("Show Contact");
-        }
-
-    });
-
-
-    // Print button
-    $("#printBtn").on("click", function () {
-        window.print();
-    });
-
+// Print button on the result card
+$("#printBtn").on("click", function () { window.print(); });
+// Bring the result into view
+if ($("#result").length) { $("html, body").animate({ scrollTop: $("#result").offset().top - 20
+}, 300); }
 });
